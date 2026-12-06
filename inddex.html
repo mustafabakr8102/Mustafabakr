@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Star - Grade 4 English</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#26324d;--bg1:#dff3ff;--bg2:#fff4d6;--card:#fff;--ok:#2bb673;--bad:#ef5350;--star:#ffc93c;--c:#ff7a59}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));min-height:100vh}
+header{text-align:center;padding:22px 12px 10px}
+header h1{margin:0;font-size:clamp(2.2rem,8vw,4rem);color:#ff6b3d;text-shadow:3px 3px 0 #ffd36b,6px 6px 0 rgba(0,0,0,.08);letter-spacing:1px}
+header h1 span{display:inline-block;animation:tw 1.6s infinite}
+header h1 span:last-child{animation-delay:.8s}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.3) rotate(15deg)}}
+header p{margin:4px 0 0;font-weight:500;color:#4a5a80}
+main{max-width:920px;margin:0 auto;padding:10px 14px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.unit{background:var(--card);border-radius:22px;padding:20px;text-align:center;cursor:pointer;border-bottom:8px solid var(--c);box-shadow:0 8px 18px rgba(0,0,0,.09);transition:.2s}
+.unit:hover{transform:translateY(-5px) rotate(-1deg)}
+.unit .big{font-size:3.4rem}
+.unit h3{margin:6px 0 2px;font-size:1.4rem}
+.unit small{color:#6a7898}
+.badge{display:inline-block;background:#fff3c4;border-radius:20px;padding:3px 10px;font-size:.8rem;margin-top:8px}
+.top{display:flex;align-items:center;gap:10px;margin:8px 0 12px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--c);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.alt{background:#fff;color:var(--ink)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.tab{flex:none;border:2px solid var(--c);background:#fff;color:var(--ink);border-radius:30px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--c);color:#fff}
+.panel{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 8px 18px rgba(0,0,0,.08)}
+.panel h2{margin:0 0 6px;color:var(--c)}
+.rule{background:#fff8dd;border-left:6px solid var(--star);padding:10px 14px;border-radius:12px;margin:8px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.fc{background:#f4f9ff;border-radius:18px;padding:14px 6px;text-align:center;cursor:pointer;border:3px solid #cfe6ff;transition:.15s}
+.fc:hover{transform:scale(1.06)}
+.fc .e{font-size:3rem}.fc b{display:block;font-size:1.2rem}
+.q{background:#f8fafc;border-radius:16px;padding:12px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid #cdd7ee;background:#fff;border-radius:12px;padding:8px 14px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){background:#eef4ff}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.score{font-weight:700;color:var(--ok);margin-top:6px}
+.read{background:#fffdf3;border:2px dashed #f2cf66;border-radius:16px;padding:14px;font-size:1.1rem;line-height:1.7}
+input[type=text],select,textarea{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid #cdd7ee;max-width:100%}
+textarea{width:100%;min-height:120px}
+input.one{width:2.2em;text-align:center;padding:4px;font-weight:700;font-size:1.1rem}
+.fb{margin-left:6px;font-weight:700}
+.good{color:var(--ok)}.badc{color:var(--bad)}
+.sp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f8fafc;border-radius:16px;padding:12px;margin:10px 0}
+.sp .t{flex:1 1 200px;font-weight:600;font-size:1.1rem}
+.sp .r{flex-basis:100%;font-weight:600}
+.tp{border-top:3px dashed #dbe3f5;margin-top:18px;padding-top:6px}
+.tp h3{margin:10px 0 2px}
+.pts{font-size:.85rem;background:var(--star);padding:2px 10px;border-radius:12px;color:#5a4300;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:42px;padding:6px;border-radius:10px}
+.chips.pool{background:#eef3fb}.chips.ans{background:#fff;border:2px dashed #b9c6e6}
+.chip{border:0;background:#4c8dff;color:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer}
+.chips.ans .chip{background:#ff9f43}
+.pic{display:inline-block;text-align:center;margin:6px 10px;vertical-align:top}
+.pic .e{font-size:3rem}.pic input{width:120px;text-align:center;display:block}
+.bank{background:#eef3fb;border-radius:12px;padding:8px 12px;margin:6px 0;font-weight:600}
+.ml{display:inline-flex;align-items:center;gap:6px;margin:6px 12px;font-size:1.5rem;font-weight:700}
+.result{text-align:center;background:#fff8dd;border:3px solid var(--star);border-radius:20px;padding:16px;margin-top:16px}
+.result .big{font-size:2.6rem;font-weight:700}
+.hidden{display:none}
+@media print{header,.tabs,.top .btn,#submitRow{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>⭐</span> Super Star <span>⭐</span></h1>
+  <p>Grade 4 English &bull; Top Goal 1 &bull; Term 1 &bull; Let's learn, play and shine!</p>
+</header>
+<main id="app"></main>
+
+<script>
+/* =====================  HELPERS  ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim();
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* MCQ string format:  "Question|opt1|opt2|opt3|indexOfCorrect" */
+const M=s=>{const p=s.split('|');return{q:p[0],o:p.slice(1,-1),a:+p[p.length-1]}};
+/* Test builder */
+const T=(match,mcq,order,tf,pic,miss)=>({
+  match,mcq:mcq.map(M),order,tf,
+  pic:pic.split(',').map(x=>x.split(':')),
+  miss:miss.split(';').map(x=>x.split(':'))
+});
+
+/* =====================  CONTENT (edit here!)  ===================== */
+const U=[
+/* ============ WELCOME ============ */
+{id:0,name:"Welcome!",emoji:"👋",color:"#ff7a59",
+ vocab:[["afraid","😨"],["surprised","😲"],["dangerous","⚠️"],["exciting","🎢"],["naughty","😈"],["terrible","🤢"],["brilliant","💡"],["different","🔀"],["beautiful","🌺"],["fantastic","🤩"],["first (1st)","🥇"],["second (2nd)","🥈"],["third (3rd)","🥉"]],
+ gram:{title:"Verb to be: was / were (Simple Past)",rule:"Use <b>was</b> with I / he / she / it. Use <b>were</b> with you / we / they. Negative: <b>wasn't</b> / <b>weren't</b>. Question: <b>Was</b> he...? <b>Were</b> you...? <br>Ordinal numbers: 1st first, 2nd second, 3rd third, 4th fourth ... 20th twentieth.",
+  ex:["I ___ afraid last night.|was|were|am|0","They ___ at the park yesterday.|was|were|is|1","The movie ___ exciting.|were|was|are|1","___ you surprised? No, I wasn't.|Was|Were|Is|1","It ___ a terrible day.|were|was|are|1","A lion is ___ than a cat.|bigger|biggest|more big|0"].map(M)},
+ listen:[["I was afraid of the dark last night.","How was the child?",["Happy","Afraid","Tired"],1],["The match was exciting. We were all surprised.","How was the match?",["Boring","Exciting","Terrible"],1],["Ali is third in the race.","What place is Ali in?",["First","Second","Third"],2]],
+ read:{title:"A Fantastic Day",text:"Last Thursday was a fantastic day. Our class was at a beautiful park. The big slide was exciting, but Mina was afraid. Tom was naughty and he was dirty after the game. We were all surprised when our teacher was first in the race!",
+  qs:["Who was afraid?|Mina|Tom|The teacher|0","Who was naughty?|Mina|Tom|Sara|1","Who was first in the race?|Tom|Mina|The teacher|2"].map(M)},
+ write:{free:"Write 3 sentences about your last weekend. (It was... I was... We were...)",items:[["Write the word: 🥇","first"],["Complete: They ___ at school yesterday. (was / were)","were"],["Unscramble the letters: ngauhty","naughty"],["Unscramble the letters: diarfa","afraid"]]},
+ speak:["I was afraid last night.","The day was fantastic.","We were surprised.","Sara is first in the race."],
+ tests:[
+  T([["How was your weekend?","It was fantastic."],["Were you afraid?","No, I wasn't."],["Who is first in the race?","Sara is first."],["What is your favorite color?","My favorite color is blue."],["How was the movie?","It was exciting."]],
+   ["I ___ afraid yesterday.|was|were|am|0","We ___ at school on Sunday.|was|were|is|1","The park has pretty flowers. It is ___ .|beautiful|terrible|dirty|0","The ordinal number for 1 is ___ .|one|first|two|1","A lion is ___ . Don't touch it!|dangerous|favorite|great|0","The boy is ___ . He doesn't listen to his teacher.|naughty|brilliant|surprised|0","It ___ a terrible day. It was cold and dirty.|were|was|are|1","A very smart student is ___ .|brilliant|dirty|afraid|0"],
+   ["The day was fantastic.","I was afraid.","They were surprised.","Sara is first."],
+   [["A brilliant student is very smart.",true],["Third comes before second.",false],["Dangerous means safe.",false]],
+   "😨:afraid,😲:surprised,🌺:beautiful,🎢:exciting,⚠️:dangerous","😨:af_aid:r;😲:surpris_d:e;🌺:beaut_ful:i;🎢:exc_ting:i;⚠️:dang_rous:e"),
+  T([["Were you surprised?","Yes, I was."],["How was the trip?","It was great."],["Who was naughty?","Tom was naughty."],["What place is Ali in?","He is third."],["How was your room?","It was dirty."]],
+   ["She ___ surprised.|was|were|are|0","The weather ___ terrible yesterday.|was|were|are|0","___ they at the park? Yes, they were.|Was|Were|Is|1","The 2nd is the ___ .|first|second|third|1","The 20th is the ___ .|twelfth|twentieth|tenth|1","The movie was ___ . We loved it!|fantastic|terrible|dirty|0","A tiger is bigger ___ a cat.|than|then|as|0","My ___ food is rice. I like it the most.|favorite|dirty|terrible|0"],
+   ["The movie was exciting.","We were at the park.","He was not afraid.","My favorite color is red."],
+   [["The 1st is first.",true],["Terrible means very good.",false],["A beautiful flower is pretty.",true]],
+   "🥇:first,🥈:second,🥉:third,😈:naughty,🤩:fantastic","🥇:fir_t:s;🥈:sec_nd:o;🥉:thi_d:r;😈:naug_ty:h;💡:br_lliant:i")
+ ]},
+/* ============ UNIT 1 ============ */
+{id:1,name:"Unit 1: Family Events",emoji:"👨‍👩‍👧‍👦",color:"#ff5d8f",
+ vocab:[["aunt","👩‍🦰"],["cousin","🧒"],["daughter","👧"],["grandson","👦"],["chatty","🗣️"],["helpful","🤝"],["kind","🤗"],["shy","🙈"],["strong","💪"],["tired","😴"],["lazy","🛋️"],["family photo","📸"]],
+ gram:{title:"How often...? Adverbs of frequency",rule:"We use adverbs of frequency to say <b>how often</b>: <b>always</b> (100%), <b>usually</b>, <b>sometimes</b>, <b>rarely</b>, <b>never</b> (0%).<br>They go <b>before</b> the verb: I <b>always</b> help my family. They go <b>after</b> the verb to be: She is <b>never</b> late.<br>Question: <b>How often</b> do you visit your aunt?",
+  ex:["I ___ help my family every day.|always|never|rarely|0","My cousin ___ plays football. It's 0% of the time.|always|never|usually|1","How ___ do you visit your aunt?|often|many|old|0","We ___ eat dinner together. It's almost every day.|usually|never|rarely|0","She is ___ tired. It's 50% of the time.|sometimes|always|never|0","My granny ___ visits us. It's only once a year.|rarely|always|usually|0"].map(M)},
+ listen:[["My aunt is very chatty. She talks a lot.","What is the aunt like?",["Shy","Chatty","Weak"],1],["My cousin is shy. He never talks to new people.","How often does he talk to new people?",["Always","Sometimes","Never"],2],["We usually take a family photo on Friday.","When do they take a family photo?",["On Friday","On Monday","On Sunday"],0]],
+ read:{title:"My Favorite Family Members",text:"Hi! I am Lina. My favorite family members are my aunt Sara and my cousin Ali. Aunt Sara is chatty and kind. Ali is helpful, but he is sometimes tired. We always meet at my grandparents' house on Friday. We usually take a family photo.",
+  qs:["Who is chatty and kind?|Aunt Sara|Ali|Lina|0","How is Ali sometimes?|Shy|Tired|Weak|1","What do they usually take?|A family photo|A bus|A model|0"].map(M)},
+ write:{free:"Write 3 sentences about your family routine. (I always... We usually... My aunt sometimes...)",items:[["Unscramble the letters: tuna","aunt"],["Complete: I ___ help my mom. It's every day. (always / never)","always"],["Order the words: often / How / you / do / visit / your / aunt / ?","How often do you visit your aunt?"],["Write the word: 🤗","kind"]]},
+ speak:["How often do you visit your aunt?","I always help my family.","My cousin is shy.","We usually take a family photo."],
+ tests:[
+  T([["How often do you visit your aunt?","I sometimes visit her."],["Who is she?","She is my cousin."],["What is your grandpa like?","He is kind and strong."],["Is your sister shy?","Yes, she is."],["Do you help your family?","Yes, I always help them."]],
+   ["My aunt talks a lot. She is ___ .|chatty|shy|weak|0","How ___ do you visit your cousin?|often|old|many|0","I ___ help my mom. I help her every day.|never|always|rarely|1","My uncle's daughter is my ___ .|cousin|grandson|aunt|0","My brother is ___ . He can lift a heavy box.|weak|strong|shy|1","My daddy is ___ after work. He needs to sleep.|tired|happy|chatty|0","I am a grandpa. My son's son is my ___ .|daughter|grandson|aunt|1","We ___ eat dinner together. It's almost every day.|usually|never|rarely|0"],
+   ["We usually take a family photo.","My aunt is very kind.","How often do you visit your cousin?","I never go to bed late."],
+   [["A shy person talks a lot.",false],["A helpful brother helps his family.",true],["Never means 0% of the time.",true]],
+   "😴:tired,💪:strong,🙈:shy,🗣️:chatty,🛋️:lazy","🤗:k_nd:i;🤝:help_ul:f;😴:tir_d:e;💪:str_ng:o;🗣️:cha_ty:t"),
+  T([["Who is your aunt?","She is my mom's sister."],["How often do you play with your cousin?","I usually play with him on Fridays."],["Is your granny kind?","Yes, she is very kind."],["Is your dad tired?","Yes, he is tired."],["Who is in the family photo?","My granny, grandpa and cousins."]],
+   ["My dad's sister is my ___ .|aunt|cousin|daughter|0","She is my uncle's ___ . (a girl)|son|daughter|grandson|1","I ___ clean my room. It is 0% of the time.|always|usually|never|2","My granny and grandpa are very ___ . They help everyone.|helpful|lazy|weak|0","A ___ person doesn't like to work.|lazy|strong|kind|0","My cousin ___ plays football on Friday. (50%)|sometimes|always|never|0","How often ___ you visit your granny?|do|does|are|0","Ali is ___ in class. He doesn't talk to new friends.|shy|chatty|strong|0"],
+   ["I always help my family.","My cousin is very chatty.","My grandpa is strong.","She rarely visits us."],
+   [["Granny and grandpa are my parents' parents.",true],["A weak person is very strong.",false],["Always means 100% of the time.",true]],
+   "🤗:kind,🤝:helpful,👵:granny,👴:grandpa,👨‍👩‍👧‍👦:family","🙈:s_y:h;🛋️:laz_:y;👵:gran_y:n;👴:gran_pa:d;📸:ph_to:o")
+ ]},
+/* ============ UNIT 2 ============ */
+{id:2,name:"Unit 2: Chores",emoji:"🧹",color:"#2bb673",
+ vocab:[["set the table","🍽️"],["clear the table","🥣"],["wash the dishes","🧽"],["make the bed","🛏️"],["sweep the floor","🧹"],["take out the trash","🗑️"],["cut the grass","🌿"],["feed the animals","🐔"],["wake up","⏰"],["catch the bus","🚌"]],
+ gram:{title:"Can I...? / Can you...?",rule:"Use <b>Can you...?</b> to ask someone to help: Can you set the table? Use <b>Can I...?</b> to offer help: Can I take out the trash?<br>Answers: <b>Yes, I can.</b> / <b>No, I can't.</b> Yes, please! / No, thank you.",
+  ex:["___ I take out the trash for you?|Can|Is|Do|0","Can you set the table? Yes, I ___ .|can|do|am|0","Can you make the bed? No, I ___ . It's too high.|can't|can|don't|0","___ you sweep the floor, please?|Can|Am|Is|0","My brother ___ clears the table. He does it every day.|always|never|rarely|0"].map(M)},
+ listen:[["Can you set the table for dinner? Yes, I can.","What can the child do?",["Set the table","Wash the dishes","Cut the grass"],0],["My brother always clears the table after we eat.","Who clears the table?",["My sister","My brother","My dad"],1],["I get up at six o'clock. Then I get dressed and catch the bus.","What does the child catch?",["A train","A bus","A ball"],1]],
+ read:{title:"A Visit to Grandparents",text:"Noura and Khalid visit their grandparents on Friday. Grandma says, Noura, you can make the beds and sweep the kitchen floor. Khalid, you can feed the animals and take out the trash. The children help happily. Grandpa says, Thank you! You are very helpful.",
+  qs:["Who can make the beds?|Khalid|Noura|Grandpa|1","What can Khalid do?|Feed the animals|Make the beds|Wash the dishes|0","When do they visit their grandparents?|On Friday|On Monday|On Sunday|0"].map(M)},
+ write:{free:"Write 3 sentences about the chores you do at home. (I always... I sometimes... I never...)",items:[["Order the words: take / Can / out / I / the / trash / ?","Can I take out the trash?"],["Complete: ___ you sweep the floor, please? (Can / Is)","Can"],["Complete: make the ___ . (🛏️)","bed"],["Unscramble the letters: sehsid","dishes"]]},
+ speak:["Can I set the table?","Can you take out the trash?","Yes, I can.","My brother always clears the table."],
+ tests:[
+  T([["Can you set the table?","Yes, I can."],["Can I take out the trash?","Yes, please."],["How often do you wash the dishes?","I always wash the dishes."],["Can you make the bed?","No, I can't. It's too high."],["What do you do after dinner?","I clear the table."]],
+   ["___ I help you? Yes, please.|Can|Is|Are|0","Can you sweep the floor? Yes, I ___ .|can|can't|do|0","We ___ the table after dinner. (take plates away)|set|clear|make|1","I ___ the table before dinner. (put plates on it)|set|clear|cut|0","Dad ___ the grass in the yard.|cuts|makes|clears|0","I ___ the bed every morning.|make|wash|sweep|0","My brother ___ washes the dishes. He does it every day.|always|never|rarely|0","We feed the ___ on the farm.|animals|dishes|table|0"],
+   ["Can I set the table?","I always make the bed.","She sweeps the floor.","Can you take out the trash?"],
+   [["We sweep the floor with a broom.",true],["We feed the dishes.",false],["We wash the dishes after dinner.",true]],
+   "🛏️:make the bed,🗑️:take out the trash,🧹:sweep the floor,🐔:feed the animals,🧽:wash the dishes","🗑️:tr_sh:a;🧹:sw_ep:e;🍽️:t_ble:a;🌿:gra_s:s;🛏️:b_d:e"),
+  T([["Can you cut the grass?","Yes, I can."],["Can I clear the table?","Yes, please."],["Who feeds the animals?","My grandpa does."],["How often do you take out the trash?","I usually take it out."],["Can I wash the dishes, too?","No, thank you."]],
+   ["___ you set the table for me, please?|Can|Does|Is|0","Can you lift the box? No, I ___ . It is too heavy.|can|can't|do|1","I ___ up at 6:00 every day.|get|gets|got|0","We catch the ___ to school.|bus|bed|dish|0","My ___ live on a farm. They are my granny and grandpa.|grandparents|cousins|aunts|0","We put the trash in the trash ___ .|can|bed|table|0","She ___ makes the bed. It's 0% of the time.|never|always|usually|0","I get ___ in the morning. (put on clothes)|dressed|undressed|dishes|0"],
+   ["Can you wash the dishes?","I sometimes sweep the floor.","He feeds the animals.","She cuts the grass."],
+   [["We wake up in the morning.",true],["A comic book is a kind of table.",false],["We make the bed with a pillow and blanket.",true]],
+   "🌿:cut the grass,🍽️:set the table,🧽:wash the dishes,⏰:wake up,🚌:bus","🚌:b_s:u;⏰:wa_e:k;🧽:dis_es:h;👵:grand_arents:p;🐔:anim_ls:a")
+ ]},
+/* ============ UNIT 3 ============ */
+{id:3,name:"Unit 3: Stories",emoji:"📖",color:"#f5a623",
+ vocab:[["call","📞"],["carry","📦"],["climb","🧗"],["cry","😢"],["dream","💭"],["laugh","😂"],["shout","📢"],["wait","⏳"],["score","⚽"],["plant","🌱"]],
+ gram:{title:"Simple Past: regular verbs",rule:"We talk about the past with the <b>Simple Past</b>. Add <b>-ed / -d</b> to regular verbs: call → call<b>ed</b>, laugh → laugh<b>ed</b>, plant → plant<b>ed</b>. (cry → cr<b>ied</b>, stop → stop<b>ped</b>)<br>Negative: <b>didn't</b> + base verb: She didn't call.<br>Question: <b>Did</b> you climb the tree? Yes, I <b>did</b>. / No, I <b>didn't</b>.",
+  ex:["Yesterday, I ___ my friend.|call|called|calls|1","She ___ at the funny story.|laughed|laugh|laughs|0","He didn't ___ the ball.|dropped|drop|drops|1","___ you climb the tree? Yes, I did.|Do|Did|Are|1","We ___ for the bus last night.|wait|waits|waited|2","Fatima didn't ___ a story on Saturday.|read|reads|readed|0"].map(M)},
+ listen:[["Yesterday I climbed a big tree.","What did the child climb?",["A wall","A tree","A hill"],1],["She cried because she was afraid.","Why did she cry?",["She was afraid","She was tired","She was happy"],0],["They waited for the bus and laughed at a funny story.","What did they do?",["Waited for the bus","Played football","Washed dishes"],0]],
+ read:{title:"The New Kid",text:"Yesterday, a new kid called Sami came to our class. He was shy and afraid. Nobody talked to him. At break, Sami dropped his ball. I picked it up and called, Sami, play with us! He smiled and laughed. Now he is not afraid. We are good friends.",
+  qs:["How was Sami at first?|Naughty|Shy and afraid|Tired|1","What did Sami drop?|His ball|His bag|His book|0","Now Sami is ___ .|afraid|our friend|angry|1"].map(M)},
+ write:{free:"Write 3 sentences about yesterday. (I called... I didn't... We laughed...)",items:[["Write the Simple Past: call →","called"],["Write the Simple Past: laugh →","laughed"],["Order the words: story / didn't / She / write / a / .","She didn't write a story."],["Order the words: Did / you / climb / the / tree / ?","Did you climb the tree?"]]},
+ speak:["I called my friend yesterday.","She laughed at the story.","Did you climb the tree?","I didn't drop the ball."],
+ tests:[
+  T([["Did you call your friend?","Yes, I did."],["What did you do yesterday?","I climbed a tree."],["Did she cry?","No, she didn't."],["Who laughed at the story?","My brother laughed."],["What did you dream about?","I dreamed about a big castle."]],
+   ["Yesterday, I ___ my grandma.|call|called|calls|1","She didn't ___ yesterday.|cry|cried|cries|0","He ___ for the bus for ten minutes.|waited|wait|waits|0","___ they laugh at the joke?|Do|Did|Are|1","We ___ a tree last week. (plant)|plant|plants|planted|2","The boy ___ Help! (shout)|shouted|shout|shouts|0","She ___ a goal. (score) She is happy!|scored|score|scores|0","Ali ___ the box to the car. (carry)|carried|carryed|carry|0"],
+   ["I called my friend.","She laughed at the story.","He didn't climb the tree.","Did you wait for me?"],
+   [["Yesterday is in the past.",true],["The Simple Past of laugh is laughs.",false],["We use didn't + the base verb for negatives.",true]],
+   "📞:call,😢:cry,🧗:climb,😂:laugh,📢:shout","📞:ca_l:l;😢:cr_:y;🧗:cl_mb:i;⚽:sc_re:o;⏳:wa_t:i"),
+  T([["Did he drop the ball?","Yes, he did."],["What did she shout?","She shouted Goal!"],["Did you plant a tree?","No, I didn't."],["Did they wait for the bus?","Yes, they did."],["Who carried the box?","My dad carried it."]],
+   ["I ___ a tree yesterday. (plant)|planted|plant|plants|0","Did you ___ for me? (wait)|waited|wait|waits|1","He ___ his bag. (drop)|dropped|dropd|drops|0","She didn't ___ to school. (walk)|walked|walk|walks|1","My friends ___ about a new toy. (dream)|dream|dreams|dreamed|2","___ you shout? No, I didn't.|Do|Did|Does|1","We ___ the plants yesterday. (water)|watered|water|waters|0","She ___ to send an e-mail. (need)|needed|need|needs|0"],
+   ["She shouted loudly.","They didn't wait for me.","Did you plant a tree?","He carried the box."],
+   [["We add -ed to many verbs in the Simple Past.",true],["Did + base verb makes a question about the past.",true],["Tomorrow is in the past.",false]],
+   "😢:cry,💭:dream,⏳:wait,📦:carry,🌱:plant","💭:dre_m:a;📦:car_y:r;🌱:pla_t:n;📞:cal_:l;📢:sho_t:u")
+ ]},
+/* ============ UNIT 4 ============ */
+{id:4,name:"Unit 4: After-School Fun",emoji:"🎮",color:"#7c5cff",
+ vocab:[["board games","🎲"],["video games","🎮"],["take photos","📸"],["make a model","🏗️"],["catch the ball","🥎"],["go shopping","🛍️"],["dress up","🎭"],["inside","🏠"],["outside","🌳"],["vlogging","🎥"]],
+ gram:{title:"Simple Past: regular and irregular verbs",rule:"Regular verbs add <b>-ed</b>: play → play<b>ed</b>. Irregular verbs change: go → <b>went</b>, make → <b>made</b>, take → <b>took</b>, catch → <b>caught</b>, have → <b>had</b>.<br>Negative: <b>didn't</b> + base verb: I didn't go. Question: <b>Did</b> you take photos?",
+  ex:["Yesterday, I ___ to the mall.|go|went|goed|1","She ___ photos at the park.|took|taked|take|0","We ___ board games after school.|play|played|plays|1","He ___ a model last week.|made|maked|make|0","They didn't ___ video games.|played|play|plays|1","Did you ___ the ball? No, I didn't.|catch|caught|catches|0"].map(M)},
+ listen:[["Yesterday I played video games inside.","Where did I play video games?",["Inside","Outside","At school"],0],["My sister took photos in the garden.","What did she take?",["Photos","Books","Models"],0],["We went shopping after school and had lunch.","What did they do after school?",["Went shopping","Played football","Slept"],0]],
+ read:{title:"After-School Fun",text:"Come to the after-school club! You can play board games, make models and take photos. Yesterday, I made a model of a car. My friend took photos of it. Then we went outside and caught a ball. Later, we played video games inside. It was fun!",
+  qs:["What did the child make?|A model car|A cake|A book|0","What did the friend take?|Photos|Games|Shoes|0","Where did they catch a ball?|Inside|Outside|At home|1"].map(M)},
+ write:{free:"Write 3 sentences about what you did after school yesterday. (I played... I took... We went...)",items:[["Write the Simple Past: go →","went"],["Write the Simple Past: make →","made"],["Write the Simple Past: take →","took"],["Order the words: after / played / school / I / board / games / .","I played board games after school."]]},
+ speak:["I played board games after school.","She took photos outside.","We went shopping yesterday.","I made a model."],
+ tests:[
+  T([["What did you do after school?","I played video games."],["Did you take photos?","Yes, I did."],["Where did you play?","I played outside."],["Did he make a model?","No, he didn't."],["Where did they go?","They went shopping."]],
+   ["Yesterday, I ___ video games.|play|played|plays|1","She ___ photos last week.|took|take|taked|0","We ___ shopping on Friday.|go|went|goed|1","He ___ a model of a plane.|made|maked|make|0","They didn't ___ the ball.|caught|catch|catches|1","I played board games ___ the house. (not outside)|inside|outside|shopping|0","We played football ___ in the park.|outside|inside|dress|0","___ you dress up yesterday?|Do|Did|Are|1"],
+   ["I played board games.","She took photos outside.","We went shopping yesterday.","He made a model."],
+   [["Went is the past of go.",true],["Outside means in the house.",false],["Made is the past of make.",true]],
+   "🎲:board games,🎮:video games,🏠:inside,🌳:outside,📸:photos","🏠:ins_de:i;🌳:out_ide:s;📸:pho_os:t;🎮:ga_es:m;🎲:bo_rd:a"),
+  T([["What did you do outside?","I caught a ball."],["Did she go shopping?","Yes, she did."],["What did you make?","I made a model."],["Did they dress up?","No, they didn't."],["What did he do inside?","He played video games."]],
+   ["I ___ a ball outside yesterday.|caught|catch|catched|0","She ___ up for the party.|dressed|dress|dresses|0","My sister ___ a video about her day. (vlog)|made|make|makes|0","We ___ photos at the park.|take|took|taked|1","Did he go shopping? No, he ___ .|didn't|doesn't|isn't|0","I ___ board games with my cousin.|played|play|plays|0","They went ___ the house because it was hot. (not outside)|inside|outside|shopping|0","___ you have fun? Yes, I did.|Do|Did|Are|1"],
+   ["I caught the ball.","We went to the club.","She took many photos.","They played video games."],
+   [["A model is a small copy of something.",true],["Texting means talking on the phone.",false],["Caught is the past of catch.",true]],
+   "🛍️:go shopping,🎭:dress up,🏠:inside,🌳:outside,🎲:board games","🥎:cat_h:c;🛍️:shop_ing:p;🎭:dre_s:s;🎥:vlo_ging:g;📱:te_ting:x")
+ ]}
+];
+
+/* =====================  VIEWS  ===================== */
+const app=$('#app');
+let cur={u:0,tab:'vocab'};
+
+function home(){
+  const best=store.get('best',{});
+  app.innerHTML=`<div class="grid">${U.map(u=>{
+    const b1=best[u.id+'-0'],b2=best[u.id+'-1'];
+    return `<div class="unit" style="--c:${u.color}" onclick="openUnit(${u.id})">
+      <div class="big">${u.emoji}</div><h3>${esc(u.name)}</h3>
+      <small>Listening • Reading • Writing • Speaking<br>Vocabulary • Grammar • 2 Tests</small><br>
+      <span class="badge">⭐ Test 1: ${b1??'-'}/30 &nbsp; Test 2: ${b2??'-'}/30</span></div>`}).join('')}</div>`;
+  window.scrollTo(0,0);
+}
+const TABS=[['vocab','📖 Vocabulary'],['gram','✏️ Grammar'],['listen','🎧 Listening'],['read','📚 Reading'],['write','📝 Writing'],['speak','🎤 Speaking'],['t0','🏆 Test 1'],['t1','🏆 Test 2']];
+function openUnit(id,tab='vocab'){cur={u:id,tab};unitView()}
+function unitView(){
+  const u=U[cur.u];
+  app.innerHTML=`<div style="--c:${u.color}">
+   <div class="top"><button class="btn alt" onclick="home()">⬅ Units</button><h2 style="margin:0">${u.emoji} ${esc(u.name)}</h2></div>
+   <div class="tabs">${TABS.map(t=>`<button class="tab ${t[0]===cur.tab?'on':''}" onclick="cur.tab='${t[0]}';unitView()">${t[1]}</button>`).join('')}</div>
+   <div class="panel" id="panel"></div></div>`;
+  const p=$('#panel');
+  ({vocab:vVocab,gram:vGram,listen:vListen,read:vRead,write:vWrite,speak:vSpeak,t0:()=>vTest(0),t1:()=>vTest(1)})[cur.tab](u,p);
+  window.scrollTo(0,0);
+}
+function mcqHTML(items){
+  return items.map((it,i)=>`<div class="q"><p>${i+1}. ${esc(it.q)}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-ok="${j===it.a?1:0}">${esc(o)}</button>`).join('')}</div></div>`).join('')+'<div class="score"></div>';
+}
+function vVocab(u,p){
+  const qs=shuffle(u.vocab).slice(0,5).map(([w,e])=>{
+    const others=shuffle(u.vocab.filter(x=>x[0]!==w)).slice(0,2).map(x=>x[0]);
+    const o=shuffle([w,...others]);return{q:`What is this? ${e}`,o,a:o.indexOf(w)}});
+  p.innerHTML=`<h2>Vocabulary</h2><p>Tap a card to hear the word. 🔊</p>
+   <div class="cards">${u.vocab.map(([w,e])=>`<div class="fc" data-say="${esc(w)}"><div class="e">${e}</div><b>${esc(w)}</b></div>`).join('')}</div>
+   <h2 style="margin-top:20px">Quick Quiz</h2><div class="sec">${mcqHTML(qs)}</div>`;
+}
+function vGram(u,p){
+  p.innerHTML=`<h2>Grammar: ${esc(u.gram.title)}</h2><div class="rule">${u.gram.rule}</div><div class="sec">${mcqHTML(u.gram.ex)}</div>`;
+}
+function vListen(u,p){
+  p.innerHTML=`<h2>Listening</h2><p>Press 🔊, listen carefully, then answer.</p>`+u.listen.map((l,i)=>`
+   <div class="q sec"><button class="btn" data-say="${esc(l[0])}">🔊 Listen ${i+1}</button>
+   ${mcqHTML([{q:l[1],o:l[2],a:l[3]}])}</div>`).join('');
+}
+function vRead(u,p){
+  p.innerHTML=`<h2>Reading: ${esc(u.read.title)}</h2><div class="read">${esc(u.read.text)}</div>
+   <p><button class="btn alt" data-say="${esc(u.read.text)}">🔊 Read it to me</button></p><div class="sec">${mcqHTML(u.read.qs)}</div>`;
+}
+function vWrite(u,p){
+  const k='free-'+u.id;
+  p.innerHTML=`<h2>Writing</h2><p>Type the answer and press Check.</p>`+u.write.items.map(([q,a])=>`
+   <div class="q"><p>${esc(q)}</p><input type="text" autocomplete="off" autocapitalize="off" data-a="${esc(a)}"> <button class="btn chk">Check</button><span class="fb"></span></div>`).join('')+
+   `<h2 style="margin-top:18px">Free Writing ✍️</h2><p>${esc(u.write.free)}</p><textarea id="free" placeholder="Write here...">${esc(store.get(k,''))}</textarea>
+   <p><button class="btn" onclick="store.set('${k}',$('#free').value);this.textContent='Saved ✅'">Save my writing</button></p>`;
+}
+function vSpeak(u,p){
+  p.innerHTML=`<h2>Speaking</h2><p>Listen, then press 🎤 and say the sentence. Use Chrome for the microphone.</p>`+u.speak.map(s=>`
+   <div class="sp"><div class="t">${esc(s)}</div><button class="btn alt" data-say="${esc(s)}">🔊 Listen</button><button class="btn" data-mic="${esc(s)}">🎤 Say it</button><div class="r"></div></div>`).join('');
+}
+
+/* =====================  TESTS  ===================== */
+let TS=null;
+function vTest(k){
+  const u=U[cur.u],t=u.tests[k];
+  TS={u:cur.u,k,t,order:t.order.map(s=>({tok:s.split(' '),pool:shuffle(s.split(' ').map((w,i)=>({w,i}))),ans:[]})),answers:shuffle(t.match.map(m=>m[1])),submitted:false};
+  const p=$('#panel');
+  p.innerHTML=`<h2>${esc(u.name)} — Test ${k+1}</h2><p>Total: 30 points. Good luck, Super Star! ⭐</p>
+  <div class="tp"><h3>Part 1: Match the questions with the answers <span class="pts">5 pts</span></h3>
+   ${t.match.map((m,i)=>`<div class="q"><p>${i+1}. ${esc(m[0])}</p><select data-p="1" data-i="${i}"><option value="">— choose —</option>${TS.answers.map(a=>`<option>${esc(a)}</option>`).join('')}</select><span class="fb"></span></div>`).join('')}</div>
+  <div class="tp"><h3>Part 2: Choose the correct answer <span class="pts">8 pts</span></h3>
+   ${t.mcq.map((m,i)=>`<div class="q"><p>${i+1}. ${esc(m.q)}</p><div class="opts">${m.o.map((o,j)=>`<label class="opt"><input type="radio" name="m${i}" value="${j}"> ${esc(o)}</label>`).join('')}</div><span class="fb"></span></div>`).join('')}</div>
+  <div class="tp"><h3>Part 3: Put the words in order <span class="pts">4 pts</span></h3><div id="ord"></div></div>
+  <div class="tp"><h3>Part 4: Read and write True or False <span class="pts">3 pts</span></h3>
+   ${t.tf.map((m,i)=>`<div class="q"><p>${i+1}. ${esc(m[0])}</p><div class="opts"><label class="opt"><input type="radio" name="t${i}" value="1"> True ✅</label><label class="opt"><input type="radio" name="t${i}" value="0"> False ❌</label></div><span class="fb"></span></div>`).join('')}</div>
+  <div class="tp"><h3>Part 5: Write the word under the picture <span class="pts">5 pts</span></h3>
+   <div class="bank">Word bank: ${shuffle(t.pic.map(x=>x[1])).join(' • ')}</div>
+   ${t.pic.map((m,i)=>`<div class="pic"><div class="e">${m[0]}</div><input type="text" autocomplete="off" autocapitalize="off" data-i="${i}" data-p="5"><span class="fb"></span></div>`).join('')}</div>
+  <div class="tp"><h3>Part 6: Write the missing letter <span class="pts">5 pts</span></h3>
+   ${t.miss.map((m,i)=>{const [a,b]=m[1].split('_');return `<span class="ml"><span style="font-size:2.4rem">${m[0]}</span>${esc(a)}<input class="one" type="text" maxlength="1" autocomplete="off" autocapitalize="off" data-i="${i}" data-p="6">${esc(b)}<span class="fb"></span></span>`}).join('')}</div>
+  <p id="submitRow" style="text-align:center;margin-top:18px"><button class="btn" id="sub" style="font-size:1.2rem;padding:14px 28px">✅ Finish Test</button></p>
+  <div id="res"></div>`;
+  drawOrder();
+}
+function drawOrder(){
+  $('#ord').innerHTML=TS.order.map((o,i)=>`<div class="q"><p>${i+1}. Tap the words to make a sentence.</p>
+   <div class="chips pool">${o.pool.map((c,j)=>`<button class="chip" data-o="${i}" data-act="add" data-j="${j}">${esc(c.w)}</button>`).join('')}</div>
+   <div class="chips ans" style="margin-top:6px">${o.ans.map((c,j)=>`<button class="chip" data-o="${i}" data-act="del" data-j="${j}">${esc(c.w)}</button>`).join('')}</div><span class="fb"></span></div>`).join('');
+}
+function finishTest(){
+  if(TS.submitted)return;TS.submitted=true;
+  const t=TS.t,pan=$('#panel');const sc=[0,0,0,0,0,0];
+  const mark=(el,ok,right)=>{const f=el.querySelector('.fb')||el.parentElement.querySelector('.fb');if(!f)return;f.className='fb '+(ok?'good':'badc');f.textContent=ok?'✅':'❌ '+(right?'Answer: '+right:'')};
+  pan.querySelectorAll('select[data-p="1"]').forEach(s=>{const i=+s.dataset.i,ok=s.value===t.match[i][1];if(ok)sc[0]++;mark(s.parentElement,ok,t.match[i][1]);s.disabled=true});
+  t.mcq.forEach((m,i)=>{const c=pan.querySelector(`input[name=m${i}]:checked`);const ok=c&&+c.value===m.a;if(ok)sc[1]++;mark(pan.querySelector(`input[name=m${i}]`).closest('.q'),ok,m.o[m.a])});
+  TS.order.forEach((o,i)=>{const ok=o.ans.length===o.tok.length&&o.ans.every((c,j)=>c.w===o.tok[j]);if(ok)sc[2]++;mark(pan.querySelectorAll('#ord .q')[i],ok,o.tok.join(' '))});
+  t.tf.forEach((m,i)=>{const c=pan.querySelector(`input[name=t${i}]:checked`);const ok=c&&(c.value==='1')===m[1];if(ok)sc[3]++;mark(pan.querySelector(`input[name=t${i}]`).closest('.q'),ok,m[1]?'True':'False')});
+  pan.querySelectorAll('input[data-p="5"]').forEach(inp=>{const w=t.pic[+inp.dataset.i][1],ok=norm(inp.value)===w;if(ok)sc[4]++;mark(inp.parentElement,ok,w);inp.disabled=true});
+  pan.querySelectorAll('input[data-p="6"]').forEach(inp=>{const m=t.miss[+inp.dataset.i],ok=norm(inp.value)===m[2];if(ok)sc[5]++;mark(inp.parentElement,ok,m[2]);inp.disabled=true});
+  pan.querySelectorAll('input[type=radio],select').forEach(x=>x.disabled=true);
+  pan.querySelectorAll('.chip').forEach(x=>x.disabled=true);
+  const total=sc.reduce((a,b)=>a+b,0),max=[5,8,4,3,5,5];
+  const best=store.get('best',{});const key=TS.u+'-'+TS.k;if(best[key]==null||total>best[key])best[key]=total;store.set('best',best);
+  const stars=total>=27?'⭐⭐⭐':total>=20?'⭐⭐':total>=12?'⭐':'💪';
+  const msg=total>=27?'Super Star! Amazing!':total>=20?'Great job!':total>=12?'Good try! Practice more.':'Keep going! You can do it!';
+  $('#res').innerHTML=`<div class="result"><div class="big">${total} / 30 ${stars}</div><p><b>${msg}</b></p>
+   <p>${sc.map((s,i)=>`Part ${i+1}: ${s}/${max[i]}`).join(' &nbsp;|&nbsp; ')}</p>
+   <button class="btn" onclick="vTest(${TS.k})">🔁 Try again</button> <button class="btn alt" onclick="window.print()">🖨️ Print</button></div>`;
+  $('#sub').disabled=true;$('#res').scrollIntoView({behavior:'smooth'});
+}
+
+/* =====================  EVENTS  ===================== */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const s=t.closest('[data-say]');if(s){say(s.dataset.say);}
+  const o=t.closest('.opt[data-ok]');
+  if(o&&!o.disabled){
+    const box=o.parentElement;box.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.ok==='1')b.classList.add('right')});
+    if(o.dataset.ok!=='1')o.classList.add('wrong');
+    const sec=o.closest('.sec');
+    if(sec){const all=sec.querySelectorAll('.opts'),done=[...all].filter(x=>x.querySelector('.opt:disabled')).length,right=sec.querySelectorAll('.opt.right:not(:disabled)').length;
+      const rightCount=[...all].filter(x=>x.querySelector('.opt.right')&&!x.querySelector('.opt.wrong')).length;
+      const sc=sec.querySelector('.score');if(sc)sc.textContent=`⭐ Score: ${rightCount} / ${all.length}`+(done===all.length?(rightCount===all.length?'  🎉 Perfect!':''):'')}
+  }
+  const c=t.closest('.chk');
+  if(c){const q=c.parentElement,i=q.querySelector('input'),f=q.querySelector('.fb'),a=i.dataset.a;
+    const ok=norm(i.value)===norm(a);f.className='fb '+(ok?'good':'badc');f.textContent=ok?'✅ Great!':'❌ Try again';}
+  const m=t.closest('[data-mic]');if(m)mic(m.dataset.mic,m.parentElement.querySelector('.r'));
+  const ch=t.closest('.chip[data-o]');
+  if(ch&&TS&&!TS.submitted){const o=TS.order[+ch.dataset.o],j=+ch.dataset.j;
+    if(ch.dataset.act==='add')o.ans.push(o.pool.splice(j,1)[0]);else o.pool.push(o.ans.splice(j,1)[0]);drawOrder();}
+  if(t.id==='sub')finishTest();
+});
+function mic(phrase,out){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){out.textContent='😕 Your browser does not support the microphone. Please use Chrome.';return}
+  const r=new SR();r.lang='en-US';r.maxAlternatives=1;out.textContent='🎤 Listening...';
+  r.onresult=ev=>{const said=norm(ev.results[0][0].transcript).split(' '),want=norm(phrase).split(' ');
+    const hit=want.filter(w=>said.includes(w)).length,p=hit/want.length;
+    out.innerHTML=(p>=.8?'⭐⭐⭐ Excellent!':p>=.5?'⭐⭐ Good! Try once more.':'⭐ Keep practicing!')+` <small>I heard: "${esc(ev.results[0][0].transcript)}"</small>`};
+  r.onerror=()=>out.textContent='I could not hear you. Check the microphone and try again.';
+  r.start();
+}
+home();
+</script>
+</body>
+</html>
