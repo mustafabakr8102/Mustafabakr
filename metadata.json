@@ -1,0 +1,6 @@
+{
+  "name": "PageHost",
+  "description": "Host, preview, and publish standalone HTML pages with instant shareable links.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
